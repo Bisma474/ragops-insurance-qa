@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pymupdf==1.25.1
+pdfplumber==0.11.4
+httpx==0.28.1
+qdrant-client==1.12.1
+transformers==4.47.1
+pydantic==2.10.4
+prometheus-client==0.21.1
+python-multipart==0.0.20

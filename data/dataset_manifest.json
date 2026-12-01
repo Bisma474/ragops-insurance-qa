@@ -1,0 +1,95 @@
+{
+  "snapshot_date": "2026-12-01",
+  "instructor_approved": false,
+  "notes": "Freeze local PDFs in data/raw/ (gitignored). Compute SHA-256 hashes after download.",
+  "documents": [
+    {
+      "document_id": "ubl-motor-policy",
+      "document_title": "Motor Insurance Policy Wording",
+      "document_type": "policy_wording",
+      "product_type": "motor",
+      "source_url": "https://ublinsurers.com/media/policy-wordings",
+      "local_filename": "data/raw/motor_insurance_policy_wording.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_DOWNLOAD",
+      "included_in_baseline": true
+    },
+    {
+      "document_id": "ubl-home-policy",
+      "document_title": "Home Insurance Policy Wording",
+      "document_type": "policy_wording",
+      "product_type": "home",
+      "source_url": "https://ublinsurers.com/media/policy-wordings",
+      "local_filename": "data/raw/home_insurance_policy_wording.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_DOWNLOAD",
+      "included_in_baseline": true
+    },
+    {
+      "document_id": "ubl-domestic-travel-policy",
+      "document_title": "Domestic Air Travel Policy Wording",
+      "document_type": "policy_wording",
+      "product_type": "domestic_travel",
+      "source_url": "https://ublinsurers.com/media/policy-wordings",
+      "local_filename": "data/raw/domestic_air_travel_policy_wording.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_DOWNLOAD",
+      "included_in_baseline": true
+    },
+    {
+      "document_id": "ubl-intl-travel-policy",
+      "document_title": "International Air Travel Policy Wording",
+      "document_type": "policy_wording",
+      "product_type": "international_travel",
+      "source_url": "https://ublinsurers.com/media/policy-wordings",
+      "local_filename": "data/raw/international_air_travel_policy_wording.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_DOWNLOAD",
+      "included_in_baseline": true
+    },
+    {
+      "document_id": "ubl-personal-accident-policy",
+      "document_title": "Personal Accident Insurance Policy Wording",
+      "document_type": "policy_wording",
+      "product_type": "personal_accident",
+      "source_url": "https://ublinsurers.com/media/policy-wordings",
+      "local_filename": "data/raw/personal_accident_policy_wording.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_DOWNLOAD",
+      "included_in_baseline": true
+    },
+    {
+      "document_id": "ubl-motor-claims-procedure",
+      "document_title": "Motor Claims Procedure",
+      "document_type": "claim_procedure",
+      "product_type": "motor",
+      "source_url": "https://ublinsurers.com/media/claim-procedures",
+      "local_filename": "data/raw/motor_claims_procedure.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_APPROVAL",
+      "included_in_baseline": false
+    },
+    {
+      "document_id": "ubl-travel-claims-procedure",
+      "document_title": "Travel Claims Procedure",
+      "document_type": "claim_procedure",
+      "product_type": "travel",
+      "source_url": "https://ublinsurers.com/media/claim-procedures",
+      "local_filename": "data/raw/travel_claims_procedure.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_APPROVAL",
+      "included_in_baseline": false
+    },
+    {
+      "document_id": "ubl-non-motor-claims-procedure",
+      "document_title": "Non-Motor Claims Procedure",
+      "document_type": "claim_procedure",
+      "product_type": "non_motor",
+      "source_url": "https://ublinsurers.com/media/claim-procedures",
+      "local_filename": "data/raw/non_motor_claims_procedure.pdf",
+      "download_date": "2026-12-01",
+      "sha256": "PENDING_APPROVAL",
+      "included_in_baseline": false
+    }
+  ]
+}
