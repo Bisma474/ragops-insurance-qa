@@ -1,0 +1,65 @@
+{
+  "title": "RAGOps Insurance QA - Overview",
+  "uid": "ragops-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Throughput (RPS)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(rag_http_requests_total{service=\"query-api\",endpoint=\"/query\"}[1m])) by (status)",
+          "legendFormat": "status={{status}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Query Latency (P50 / P95 / P99)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(rag_request_latency_seconds_bucket{service=\"query-api\",endpoint=\"/query\"}[2m])) by (le))",
+          "legendFormat": "P50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(rag_request_latency_seconds_bucket{service=\"query-api\",endpoint=\"/query\"}[2m])) by (le))",
+          "legendFormat": "P95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(rag_request_latency_seconds_bucket{service=\"query-api\",endpoint=\"/query\"}[2m])) by (le))",
+          "legendFormat": "P99"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Stage Latency P95 (Embedding / Retrieval / Generation)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(rag_stage_latency_seconds_bucket[2m])) by (le, stage))",
+          "legendFormat": "{{stage}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "LLM Token Consumption & Estimated Cost",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(rag_llm_tokens_total[1m])) by (direction)",
+          "legendFormat": "tokens/s ({{direction}})"
+        }
+      ]
+    }
+  ]
+}
