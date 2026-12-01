@@ -1,0 +1,43 @@
+{
+  "dataset_version": "v1-template",
+  "target_distribution": {
+    "simple_factual": 15,
+    "complex_conditional": 10,
+    "cross_document": 10,
+    "exclusions_limitations": 5,
+    "unanswerable": 5,
+    "irrelevant": 5
+  },
+  "questions": [
+    {
+      "id": "q-001",
+      "category": "simple_factual",
+      "question": "What risks are covered under the motor insurance policy?",
+      "ground_truth": "VERIFY_FROM_UBL_MOTOR_PDF",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": null,
+          "section_title": "VERIFY_SECTION"
+        }
+      ]
+    },
+    {
+      "id": "q-046",
+      "category": "unanswerable",
+      "question": "Does travel insurance cover damage to a spacecraft?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention coverage for spacecraft damage.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-050",
+      "category": "irrelevant",
+      "question": "What is the price of Bitcoin today?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
+    }
+  ]
+}
