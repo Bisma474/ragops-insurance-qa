@@ -50,16 +50,18 @@ curl -X POST http://localhost:8080/ingest \
 
 ---
 
-## 3. Team Division (2-Person 5-Day Sprint)
+## 3. Team Division (2-Person 5-Day Sprint — Compute-Aware Split)
 
-| Area | Person A — RAG Pipelines & Evaluation | Person B — Platform, Observability & Benchmarking |
-|------|---------------------------------------|---------------------------------------------------|
-| **Owned Folders** | `services/ingestion/`, `services/embedding/`, `services/retrieval/`, `services/generation/`, `evaluation/`, `data/` | `services/gateway/`, `services/query-api/`, `monitoring/`, `load-tests/`, `docker-compose.yml`, `docs/` |
-| **Day 1** | Download & hash 5 UBL PDFs; finalize PyMuPDF section-aware chunker & Qwen/BGE tokenizer | Push repo, verify 3-node Qdrant cluster (`3 shards, RF=2`), bring up Nginx + Prometheus + Loki + Grafana |
-| **Day 2** | Refine prompts, backend citation resolution, abstention threshold, and duplicate/version updates | Wire `query-api` retries/timeouts, verify replica-ID round-robin balancing, build Grafana dashboard panels |
-| **Day 3** | Author **50+ verified Q&As** (15 simple, 10 complex, 10 cross-doc, 5 exclusions, 5 unanswerable, 5 irrelevant) | Configure 3 Prometheus alert rules, verify Loki JSON log filters, automate Locust sweep (1/10/25/50/100 users) |
-| **Day 4** | Run **≥3 Ragas experiments** (chunk size 256 vs 512, overlap 0/10/20%, top-k 3/5/10, `bge-small` vs `bge-base`) | Run 1/2/4-replica Locust benchmarks (simulated + real LLM), plot graphs, execute & capture all 7 fault tests |
-| **Day 5** | Together: `docker compose up --build -d` clean test, Grafana Live URL, Technical Report, Demo rehearsal |
+Work is divided so **all heavy CPU/RAM/Docker workloads** run on Bisma's machine, while the teammate handles **dataset curation, lightweight Python service logic, Ragas ground-truth authoring, and reporting** (no heavy local Docker stack required).
+
+| Area | Bisma — Heavy Compute, Infra, Scaling & Benchmarking | Teammate — Dataset, Service Logic, Eval Design & Report |
+|------|------------------------------------------------------|---------------------------------------------------------|
+| **Primary Branches** | `feat/infra-compose`, `feat/gateway-query-api`, `feat/monitoring-logging`, `feat/load-and-fault-tests`, `feat/embedding-service` | `feat/ingestion-pipeline`, `feat/retrieval-generation`, `feat/ragas-evaluation` |
+| **Day 1** | Set up GitHub branches, run 3-node Qdrant cluster (`3 shards, RF=2`), Nginx LB, Prometheus + Loki + Grafana + cAdvisor, and embedding container (`bge-small-en-v1.5`) | Download 5 UBL Policy Wordings PDFs, compute SHA-256 hashes, populate `data/dataset_manifest.json`, and build section-aware PyMuPDF + `pdfplumber` chunker |
+| **Day 2** | Wire `query-api` retries/timeouts, verify replica-ID round-robin load balancing, build Grafana dashboards, ingest frozen PDFs into Qdrant | Refine `generation/` Groq prompts, citation resolution, abstention rules, and `ingestion/` invalid/duplicate PDF handling (test locally via unit tests / Groq API) |
+| **Day 3** | Configure 3 Prometheus alert rules, verify Loki JSON log filters, run baseline **Locust** sweeps (1/10/25/50/100 users) | Author the **50+ verified Q&As** (`15` simple, `10` complex, `10` cross-doc, `5` exclusions, `5` unanswerable, `5` irrelevant) with exact reference answers & page citations |
+| **Day 4** | Execute staged **1, 2, 4 replica** Locust benchmarks (simulated + real LLM), run **7 fault-tolerance tests**, execute heavy **Ragas** experiment sweeps (`bge-small` vs `bge-base`, chunk/overlap/top-k) | Build experiment runner & graph-plotting scripts, analyze Ragas & Locust outputs, and draft Technical Report sections (architecture, trade-offs, bottlenecks, limitations) |
+| **Day 5** | Together: verify clean `docker compose up --build -d`, expose Grafana Live URL, finalize Technical Report, and rehearse live demo |
 
 ### Git Workflow
 - `main` stays deployable at all times.
