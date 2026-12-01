@@ -1,0 +1,6 @@
+ragas==0.2.9
+datasets==3.2.0
+langchain-openai==0.2.14
+httpx==0.28.1
+pandas==2.2.3
+python-dotenv==1.0.1
