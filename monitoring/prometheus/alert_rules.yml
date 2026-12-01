@@ -1,0 +1,29 @@
+groups:
+  - name: ragops_alerts
+    rules:
+      - alert: HighQueryP95Latency
+        expr: histogram_quantile(0.95, sum(rate(rag_request_latency_seconds_bucket{service="query-api",endpoint="/query"}[2m])) by (le)) > 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 query latency (>5s)"
+          description: "query-api /query P95 latency exceeded 5 seconds for 1 minute."
+
+      - alert: HighQueryErrorRate
+        expr: (sum(rate(rag_http_requests_total{service="query-api",status=~"5.."}[2m])) / clamp_min(sum(rate(rag_http_requests_total{service="query-api"}[2m])), 0.001)) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High query error rate (>5%)"
+          description: "More than 5% of query-api requests returned 5xx errors over the last 2 minutes."
+
+      - alert: ServiceUnavailable
+        expr: up{job=~"query-api|embedding|retrieval|generation"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "RAG service target down ({{ $labels.job }})"
+          description: "Prometheus lost scrape connectivity to {{ $labels.instance }} ({{ $labels.job }})."
