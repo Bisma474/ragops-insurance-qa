@@ -1,0 +1,249 @@
+services:
+  # ============================================================================
+  # API Gateway & Internal Load Balancer
+  # ============================================================================
+  nginx-gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    ports:
+      - "8080:8080"
+      - "6333:6333"
+    depends_on:
+      - query-api
+      - embedding
+      - retrieval
+      - generation
+      - qdrant-node-1
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  # ============================================================================
+  # Core Application Microservices (Horizontally Scalable via --scale)
+  # ============================================================================
+  query-api:
+    build:
+      context: .
+      dockerfile: services/query-api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      - embedding
+      - retrieval
+      - generation
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  embedding:
+    build:
+      context: .
+      dockerfile: services/embedding/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  retrieval:
+    build:
+      context: .
+      dockerfile: services/retrieval/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      - qdrant-node-1
+      - qdrant-node-2
+      - qdrant-node-3
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  generation:
+    build:
+      context: .
+      dockerfile: services/generation/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  ingestion:
+    build:
+      context: .
+      dockerfile: services/ingestion/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      - embedding
+      - qdrant-node-1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  # ============================================================================
+  # Distributed Qdrant Cluster (3 Nodes, Sharding + Replication)
+  # ============================================================================
+  qdrant-node-1:
+    image: qdrant/qdrant:v1.12.5
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+    command: ["./qdrant", "--uri", "http://qdrant-node-1:6335"]
+    volumes:
+      - qdrant_data_1:/qdrant/storage
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  qdrant-node-2:
+    image: qdrant/qdrant:v1.12.5
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+    command: ["./qdrant", "--uri", "http://qdrant-node-2:6335", "--bootstrap", "http://qdrant-node-1:6335"]
+    depends_on:
+      - qdrant-node-1
+    volumes:
+      - qdrant_data_2:/qdrant/storage
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  qdrant-node-3:
+    image: qdrant/qdrant:v1.12.5
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+    command: ["./qdrant", "--uri", "http://qdrant-node-3:6335", "--bootstrap", "http://qdrant-node-1:6335"]
+    depends_on:
+      - qdrant-node-1
+    volumes:
+      - qdrant_data_3:/qdrant/storage
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  # ============================================================================
+  # Observability Stack: Prometheus, Grafana, Loki, Promtail, cAdvisor
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  loki:
+    image: grafana/loki:3.3.2
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  promtail:
+    image: grafana/promtail:3.3.2
+    volumes:
+      - ./monitoring/loki/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    ports:
+      - "8081:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-changeme_grafana_pass}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards/json:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    restart: unless-stopped
+    networks:
+      - ragops-net
+
+volumes:
+  hf_cache:
+  qdrant_data_1:
+  qdrant_data_2:
+  qdrant_data_3:
+  prometheus_data:
+  loki_data:
+  grafana_data:
+
+networks:
+  ragops-net:
+    driver: bridge
