@@ -2,14 +2,15 @@
   "title": "RAGOps Insurance QA - Overview",
   "uid": "ragops-overview",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "10s",
   "panels": [
     {
       "id": 1,
       "title": "Request Throughput (RPS)",
       "type": "timeseries",
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
       "targets": [
         {
           "expr": "sum(rate(rag_http_requests_total{service=\"query-api\",endpoint=\"/query\"}[1m])) by (status)",
@@ -21,7 +22,7 @@
       "id": 2,
       "title": "Query Latency (P50 / P95 / P99)",
       "type": "timeseries",
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 },
       "targets": [
         {
           "expr": "histogram_quantile(0.50, sum(rate(rag_request_latency_seconds_bucket{service=\"query-api\",endpoint=\"/query\"}[2m])) by (le))",
@@ -39,6 +40,18 @@
     },
     {
       "id": 3,
+      "title": "Error Rate (%)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        {
+          "expr": "100 * (sum(rate(rag_http_requests_total{service=\"query-api\",status=~\"5..\"}[2m])) / clamp_min(sum(rate(rag_http_requests_total{service=\"query-api\"}[2m])), 0.001))",
+          "legendFormat": "5xx Error Rate %"
+        }
+      ]
+    },
+    {
+      "id": 4,
       "title": "Stage Latency P95 (Embedding / Retrieval / Generation)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
@@ -50,16 +63,90 @@
       ]
     },
     {
-      "id": 4,
-      "title": "LLM Token Consumption & Estimated Cost",
+      "id": 5,
+      "title": "LLM Token Consumption & Estimated Cost (USD)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
       "targets": [
         {
           "expr": "sum(rate(rag_llm_tokens_total[1m])) by (direction)",
           "legendFormat": "tokens/s ({{direction}})"
+        },
+        {
+          "expr": "sum(rag_llm_estimated_cost_usd_total)",
+          "legendFormat": "Cumulative Cost ($)"
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "Container CPU Utilization (%)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "100 * sum(rate(container_cpu_usage_seconds_total{name=~\"assignment03-.*\"}[1m])) by (name)",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Container Memory Usage (MiB)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum(container_memory_working_set_bytes{name=~\"assignment03-.*\"}) by (name) / 1048576",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Ingestion Chunks & Qdrant Vector Count",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "targets": [
+        {
+          "expr": "sum(rag_qdrant_vectors_count) by (collection)",
+          "legendFormat": "vectors ({{collection}})"
+        },
+        {
+          "expr": "sum(rag_ingestion_chunks_total) by (document_id)",
+          "legendFormat": "ingested ({{document_id}})"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Qdrant REST Latency (Avg ms)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "targets": [
+        {
+          "expr": "1000 * (sum(rate(rest_responses_duration_seconds_sum[2m])) by (instance) / clamp_min(sum(rate(rest_responses_duration_seconds_count[2m])) by (instance), 0.001))",
+          "legendFormat": "{{instance}}"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Centralized Service Logs (Loki)",
+      "type": "logs",
+      "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 32 },
+      "targets": [
+        {
+          "expr": "{service=~\"query-api|embedding|retrieval|generation|ingestion\"}",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true
+      }
     }
   ]
 }
