@@ -3,6 +3,7 @@
 import os
 import time
 from contextlib import asynccontextmanager
+import torch
 from fastapi import FastAPI, Request, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from sentence_transformers import SentenceTransformer
@@ -26,7 +27,9 @@ _model: SentenceTransformer | None = None
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global _model
-    logger.info(f"Loading embedding model {MODEL_NAME}")
+    threads = int(os.getenv("TORCH_NUM_THREADS", "1"))
+    torch.set_num_threads(threads)
+    logger.info(f"Loading embedding model {MODEL_NAME} (torch_threads={threads})")
     _model = SentenceTransformer(MODEL_NAME, device="cpu")
     yield
 

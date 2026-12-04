@@ -36,7 +36,7 @@ docker compose up -d --scale query-api=2
 ---
 
 ## 2. Dataset Setup (Local Only — PDFs Gitignored)
-1. Download the 5 approved UBL Policy Wording PDFs from https://ublinsurers.com/media/policy-wordings into `data/raw/`.
+1. Download the **5 baseline UBL Policy Wording PDFs** (Assignment Section 4) from https://ublinsurers.com/media/policy-wordings into `data/raw/`. *(Three optional Claim Procedure PDFs are listed in `data/dataset_manifest.json` with `included_in_baseline: false` pending instructor approval.)*
 2. Update SHA-256 hashes in `data/dataset_manifest.json`.
 3. Ingest documents into Qdrant without interrupting online queries:
 ```bash

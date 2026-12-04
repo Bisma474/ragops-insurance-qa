@@ -1,7 +1,8 @@
 {
   "snapshot_date": "2026-12-01",
-  "instructor_approved": false,
-  "notes": "Freeze local PDFs in data/raw/ (gitignored). Compute SHA-256 hashes after download.",
+  "baseline_policy_wordings_approved": true,
+  "claim_procedures_extension_approved": false,
+  "notes": "Baseline uses the 5 official UBL Policy Wordings required by Assignment 03 Section 4. Three extra Claim Procedure PDFs remain excluded (included_in_baseline: false) pending instructor approval. Raw PDFs are gitignored in data/raw/.",
   "documents": [
     {
       "document_id": "ubl-motor-policy",
