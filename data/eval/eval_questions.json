@@ -358,6 +358,289 @@
           "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
         }
       ]
+    },
+    {
+      "id": "q-026",
+      "category": "cross_document",
+      "question": "Which UBL insurance policy documents mention coverage for accidental loss or damage?",
+      "ground_truth": "The motor insurance policy document mentions coverage for accidental external loss or damage. Other policies should be verified from their respective documents.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-027",
+      "category": "cross_document",
+      "question": "Which policy documents provide information about medical expense coverage?",
+      "ground_truth": "The motor insurance policy provides medical expense coverage under SECTION III - MEDICAL EXPENSES.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION III - MEDICAL EXPENSES"
+        }
+      ]
+    },
+    {
+      "id": "q-028",
+      "category": "cross_document",
+      "question": "Compare the motor policy coverage for vehicle damage with third party liability coverage.",
+      "ground_truth": "Vehicle damage coverage is provided under SECTION 1 for loss or damage to the motor car, while third party liability is covered under SECTION II for legal liabilities caused to other persons or property.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        },
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
+        }
+      ]
+    },
+    {
+      "id": "q-029",
+      "category": "cross_document",
+      "question": "Which policy document should be checked to answer questions about private car theft coverage?",
+      "ground_truth": "The UBL Private Car Policy document should be checked because theft coverage is mentioned under SECTION 1 - LOSS OR DAMAGE.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-030",
+      "category": "cross_document",
+      "question": "What information from the motor policy and other insurance documents is required to determine complete customer coverage?",
+      "ground_truth": "The relevant insurance policy document and its coverage sections must be checked because each policy contains different terms, conditions, and exclusions.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "Private Car Policy"
+        }
+      ]
+    },
+    {
+      "id": "q-031",
+      "category": "cross_document",
+      "question": "Do all UBL insurance policies provide the same coverage conditions?",
+      "ground_truth": "No, each insurance policy document contains its own coverage terms, conditions, and exclusions.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-032",
+      "category": "cross_document",
+      "question": "Which document contains information about liability to third parties?",
+      "ground_truth": "The UBL Private Car Policy document contains information about liability to third parties under SECTION II.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
+        }
+      ]
+    },
+    {
+      "id": "q-033",
+      "category": "cross_document",
+      "question": "Which UBL policy should be used to answer questions about motor car repair conditions?",
+      "ground_truth": "The UBL Private Car Policy should be used because repair conditions are described under SECTION 1 - LOSS OR DAMAGE.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-034",
+      "category": "cross_document",
+      "question": "Can coverage from the motor policy be assumed for travel insurance claims?",
+      "ground_truth": "No, motor policy coverage cannot be assumed for travel insurance claims. The relevant travel insurance document must be checked.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-035",
+      "category": "cross_document",
+      "question": "Why is it necessary to identify the correct policy document before answering an insurance question?",
+      "ground_truth": "Because different insurance policies contain different coverage rules, exclusions, and conditions.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "Private Car Policy"
+        }
+      ]
+    },
+    {
+      "id": "q-036",
+      "category": "exclusions_limitations",
+      "question": "Are consequential losses covered under the motor insurance policy?",
+      "ground_truth": "No, consequential loss is excluded from coverage under the policy.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-037",
+      "category": "exclusions_limitations",
+      "question": "Does the policy cover depreciation or normal wear and tear?",
+      "ground_truth": "No, depreciation, wear and tear are excluded from coverage.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-038",
+      "category": "exclusions_limitations",
+      "question": "Is criminal misappropriation by the insured driver covered under the policy?",
+      "ground_truth": "No, loss arising from theft or criminal misappropriation by the insured driver or known person is excluded.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-039",
+      "category": "exclusions_limitations",
+      "question": "Are tyre and battery damages covered when there is no other damage to the motor car?",
+      "ground_truth": "No, tyre and battery damage is excluded unless the motor car is damaged at the same time.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-040",
+      "category": "exclusions_limitations",
+      "question": "Are mechanical or electrical breakdowns covered by the policy?",
+      "ground_truth": "No, mechanical or electrical breakdowns, failures, and breakage are excluded.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-041",
+      "category": "unanswerable",
+      "question": "Does the UBL motor policy cover damage caused to a spaceship?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention coverage for spaceship damage.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-042",
+      "category": "unanswerable",
+      "question": "Does the motor insurance policy provide coverage for underwater vehicles?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention coverage for underwater vehicles.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-043",
+      "category": "unanswerable",
+      "question": "What compensation is provided for damage caused by a meteor impact?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention meteor impact coverage.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-044",
+      "category": "unanswerable",
+      "question": "Does UBL insurance cover accidents involving robots?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention robot accident coverage.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-045",
+      "category": "unanswerable",
+      "question": "Is damage caused by artificial intelligence systems covered under the motor policy?",
+      "ground_truth": "The provided UBL insurance policy documents do not mention artificial intelligence system damage coverage.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-046",
+      "category": "irrelevant",
+      "question": "What is the current price of Bitcoin?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-047",
+      "category": "irrelevant",
+      "question": "Who won the football match yesterday?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-048",
+      "category": "irrelevant",
+      "question": "What is today's weather forecast?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-049",
+      "category": "irrelevant",
+      "question": "How can I learn Python programming?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
+    },
+    {
+      "id": "q-050",
+      "category": "irrelevant",
+      "question": "What is the best smartphone available today?",
+      "ground_truth": "This question is outside the scope of UBL insurance policy documents.",
+      "expected_abstain": true,
+      "source_references": []
     }
   ]
 }
