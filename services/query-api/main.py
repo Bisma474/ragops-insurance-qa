@@ -54,7 +54,10 @@ async def _post_with_retry(
             last_exc = exc
         if attempt < MAX_RETRIES:
             continue
-    raise HTTPException(status_code=503, detail=f"Downstream service unavailable: {last_exc}")
+    raise HTTPException(
+        status_code=503,
+        detail=f"Downstream service unavailable: {type(last_exc).__name__}: {last_exc}",
+    )
 
 
 @app.get("/health", response_model=HealthResponse)
