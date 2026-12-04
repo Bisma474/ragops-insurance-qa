@@ -49,6 +49,11 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TORCH_NUM_THREADS: "1"
     volumes:
       - hf_cache:/root/.cache/huggingface
     healthcheck:
