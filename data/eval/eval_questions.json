@@ -218,6 +218,146 @@
           "section_title": "SECTION III - MEDICAL EXPENSES"
         }
       ]
+    }    ,
+    {
+      "id": "q-016",
+      "category": "complex_conditional",
+      "question": "Will the company pay for tyre damage if only the tyre is damaged and there is no other damage to the motor car?",
+      "ground_truth": "No, tyre damage is not covered unless the motor car is damaged at the same time.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-017",
+      "category": "complex_conditional",
+      "question": "If the motor car is damaged during transportation by road, can the insured claim coverage?",
+      "ground_truth": "Yes, loss or damage occurring while the motor car is in transit by road is covered under the policy.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-018",
+      "category": "complex_conditional",
+      "question": "Can the insured repair the motor car immediately after damage without informing the company?",
+      "ground_truth": "The insured may authorize repairs only if the estimated repair cost does not exceed Rs. 500 and the company is provided with a detailed estimate.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-019",
+      "category": "complex_conditional",
+      "question": "If a driver uses the insured motor car with permission, can the driver receive indemnity?",
+      "ground_truth": "Yes, a driver using the motor car on the insured's order or permission can receive indemnity if policy conditions are fulfilled.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
+        }
+      ]
+    },
+    {
+      "id": "q-020",
+      "category": "complex_conditional",
+      "question": "Are mechanical failures covered if they happen after an accident?",
+      "ground_truth": "No, mechanical or electrical breakdowns, failures, or breakage are excluded from coverage.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-021",
+      "category": "complex_conditional",
+      "question": "If the insured suffers bodily injury in a motor car accident, can medical expenses be claimed?",
+      "ground_truth": "Yes, reasonable medical expenses for bodily injury caused by an accident are covered up to Rs. 700 for any one accident.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION III - MEDICAL EXPENSES"
+        }
+      ]
+    },
+    {
+      "id": "q-022",
+      "category": "complex_conditional",
+      "question": "Can the company refuse payment for theft caused by the insured driver?",
+      "ground_truth": "Yes, theft or criminal misappropriation by the insured's driver or a known person is excluded.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-023",
+      "category": "complex_conditional",
+      "question": "If a natural disaster damages the motor car, is compensation available?",
+      "ground_truth": "Yes, damages caused by flood, earthquake, volcanic eruption, and other natural disasters are covered.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION 1 - LOSS OR DAMAGE"
+        }
+      ]
+    },
+    {
+      "id": "q-024",
+      "category": "complex_conditional",
+      "question": "Can an insured person claim third party property damage caused by the motor car?",
+      "ground_truth": "Yes, the company provides indemnity for damage to property other than property belonging to or controlled by the insured.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
+        }
+      ]
+    },
+    {
+      "id": "q-025",
+      "category": "complex_conditional",
+      "question": "If the insured receives payment from another policy, will the driver still receive indemnity?",
+      "ground_truth": "No, the driver must not be entitled to indemnity under another policy.",
+      "expected_abstain": false,
+      "source_references": [
+        {
+          "document_id": "ubl-motor-policy",
+          "page_number": 1,
+          "section_title": "SECTION II - LIABILITY TO THIRD PARTIES"
+        }
+      ]
     }
   ]
 }
