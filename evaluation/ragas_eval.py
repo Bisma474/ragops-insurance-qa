@@ -31,7 +31,7 @@ def query_rag_system(gateway_url: str, question: str, top_k: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Ragas evaluation against RAGOps Gateway.")
-    parser.add_argument("--dataset", default="data/eval/eval_questions.example.json")
+    parser.add_argument("--dataset", default="data/eval/eval_questions.json")
     parser.add_argument("--gateway-url", default="http://localhost:8080")
     parser.add_argument("--top-k", type=int, default=int(os.getenv("TOP_K", "5")))
     parser.add_argument("--output", default="evaluation/results_baseline.csv")
