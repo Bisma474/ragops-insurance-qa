@@ -133,7 +133,12 @@ def _extract_page_text(page: fitz.Page) -> str:
 def _extract_page_tables(plumber_page) -> list[str]:
     """Serialize extracted pdfplumber tables into readable Markdown blocks."""
     formatted_tables: list[str] = []
-    for raw_table in plumber_page.extract_tables() or []:
+    try:
+        raw_tables = plumber_page.extract_tables() or []
+    except Exception as exc:
+        logger.warning("pdfplumber table extraction failed; continuing with PyMuPDF text", extra={"error": str(exc)})
+        return []
+    for raw_table in raw_tables:
         cleaned_rows = [
             [re.sub(r"\s+", " ", (cell or "")).strip() for cell in row]
             for row in raw_table

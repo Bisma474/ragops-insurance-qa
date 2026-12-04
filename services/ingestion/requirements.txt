@@ -8,3 +8,5 @@ transformers==4.47.1
 pydantic==2.10.4
 prometheus-client==0.21.1
 python-multipart==0.0.20
+pytesseract==0.3.13
+pillow==11.0.0
