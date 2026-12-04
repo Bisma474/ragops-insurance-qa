@@ -1,4 +1,4 @@
-"""Plot Locust scaling comparison graphs from load-tests/results/scaling_summary.csv."""
+"""Plot Locust scaling comparison graphs (RPS, P95 Latency, Error Rate, CPU, Memory)."""
 
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -8,31 +8,26 @@ RESULTS_DIR = Path("/mnt/locust/results") if Path("/mnt/locust/results").exists(
 df = pd.read_csv(RESULTS_DIR / "scaling_summary.csv")
 
 if not df.empty:
-    fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
-    for r in sorted(df["replicas"].unique()):
-        sub = df[df["replicas"] == r]
-        axes[0].plot(sub["users"], sub["rps"], marker="o", label=f"{r} replica(s)")
-        axes[1].plot(sub["users"], sub["p95_latency_ms"], marker="o", label=f"{r} replica(s)")
-        axes[2].plot(sub["users"], sub["error_rate_pct"], marker="o", label=f"{r} replica(s)")
+    fig, axes = plt.subplots(2, 3, figsize=(16, 8.5))
+    metrics = [
+        (axes[0, 0], "rps", "Throughput (RPS) vs Concurrent Users", "Requests / sec"),
+        (axes[0, 1], "p95_latency_ms", "P95 Latency (ms) vs Concurrent Users", "P95 Latency (ms)"),
+        (axes[0, 2], "error_rate_pct", "Error Rate (%) vs Concurrent Users", "Error Rate (%)"),
+        (axes[1, 0], "target_cpu_pct", "Target Service CPU (%) vs Concurrent Users", "Total CPU %"),
+        (axes[1, 1], "target_mem_mib", "Target Service Memory (MiB) vs Concurrent Users", "Memory (MiB)"),
+    ]
 
-    axes[0].set_title("Throughput (RPS) vs Concurrent Users")
-    axes[0].set_xlabel("Concurrent Users")
-    axes[0].set_ylabel("Requests / sec")
-    axes[0].grid(True, alpha=0.3)
-    axes[0].legend()
+    for ax, col, title, ylabel in metrics:
+        for r in sorted(df["replicas"].unique()):
+            sub = df[df["replicas"] == r]
+            ax.plot(sub["users"], sub[col], marker="o", label=f"{r} replica(s)")
+        ax.set_title(title)
+        ax.set_xlabel("Concurrent Users")
+        ax.set_ylabel(ylabel)
+        ax.grid(True, alpha=0.3)
+        ax.legend()
 
-    axes[1].set_title("P95 Latency (ms) vs Concurrent Users")
-    axes[1].set_xlabel("Concurrent Users")
-    axes[1].set_ylabel("P95 Latency (ms)")
-    axes[1].grid(True, alpha=0.3)
-    axes[1].legend()
-
-    axes[2].set_title("Error Rate (%) vs Concurrent Users")
-    axes[2].set_xlabel("Concurrent Users")
-    axes[2].set_ylabel("Error Rate (%)")
-    axes[2].grid(True, alpha=0.3)
-    axes[2].legend()
-
+    axes[1, 2].axis("off")
     plt.tight_layout()
     plt.savefig(RESULTS_DIR / "scaling_comparison.png", dpi=150)
     print("Saved plot to", RESULTS_DIR / "scaling_comparison.png")
