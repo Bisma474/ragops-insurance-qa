@@ -82,3 +82,73 @@ python evaluation/ragas_eval.py --dataset data/eval/eval_questions.example.json
 pip install -r load-tests/requirements.txt
 SIMULATE_LLM=true locust -f load-tests/locustfile.py --host http://localhost:8080 --headless -u 25 -r 5 -t 1m
 ```
+
+---
+
+## 5. API Documentation (via Nginx Gateway `:8080`)
+
+### `GET /health`
+Returns gateway liveness status.
+- **Response (`200 OK`):**
+```json
+{"status": "ok", "service": "nginx-gateway"}
+```
+
+### `POST /query`
+Runs the online RAG pipeline (`embedding` → `retrieval` → `generation`) and returns a grounded answer with backend-resolved citations, stage timings, replica IDs, and token/cost telemetry.
+
+- **Request Body:**
+```json
+{
+  "question": "What risks are covered under the motor insurance policy?",
+  "top_k": 5,
+  "document_type": null,
+  "product_type": null,
+  "simulate_llm": false
+}
+```
+- **Response (`200 OK`):**
+```json
+{
+  "request_id": "f62a199057b59733efb4bbf30598a4f0",
+  "question": "What risks are covered under the motor insurance policy?",
+  "answer": "The motor policy provides cover for accidental loss or damage...",
+  "abstained": false,
+  "citations": [
+    {
+      "chunk_id": "ubl-motor-policy-p3-c1-3b971969",
+      "document_id": "ubl-motor-policy",
+      "document_title": "Motor Insurance Policy Wording",
+      "page_number": 3,
+      "section_title": "MOTOR INSURANCE (PRIVATE CAR)"
+    }
+  ],
+  "timings_ms": {"total": 5972.95, "embedding": 109.03, "retrieval": 43.5, "generation": 5725.06},
+  "replica_ids": {"query_api": "84775ce9071f", "embedding": "be984ded7d6b", "retrieval": "57304365ccfd", "generation": "e0b0a6f5d673"},
+  "tokens": {"input": 3151, "output": 642},
+  "estimated_cost_usd": 0.000954
+}
+```
+
+### `POST /ingest`
+Parses an uploaded PDF (PyMuPDF + `pdfplumber` tables + Tesseract OCR fallback), deduplicates by SHA-256, generates embeddings, and upserts chunks into the 3-node Qdrant cluster without interrupting online queries.
+
+- **Form Fields:** `file` (PDF), `document_id`, `document_title`, `document_type` (`policy_wording` | `claim_procedure`), `product_type`, `source_url`
+- **Response (`200 OK`):**
+```json
+{
+  "status": "indexed",
+  "document_id": "ubl-domestic-travel-policy",
+  "sha256": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+  "chunks_indexed": 25,
+  "processing_ms": 9901.61
+}
+```
+- **Duplicate (`200 OK`):** `{"status": "skipped_duplicate", ...}`
+- **Invalid PDF (`400 Bad Request`):** `{"detail": "Uploaded file must be a non-empty PDF"}`
+
+### Internal Service Endpoints
+- `POST /internal/embedding/embed` (`embedding:8001`)
+- `POST /internal/retrieval/retrieve` (`retrieval:8002`)
+- `POST /internal/generation/generate` (`generation:8003`)
+- `GET /metrics` on all Python services (`8000–8004`) and Qdrant (`6333`) for Prometheus scraping.
