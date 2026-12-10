@@ -118,3 +118,27 @@ The evaluation will compare answer relevancy, faithfulness, context precision, c
 The project implements a distributed RAG architecture for answering questions from insurance policy documents. The available benchmark and fault-tolerance evidence demonstrates successful handling of several reliability scenarios and improved throughput with additional replicas.
 
 The final evaluation conclusions will be added after the Ragas baseline and configuration experiments are completed.
+
+
+## 8. Ragas Evaluation
+
+A baseline Ragas evaluation was performed using the prepared UBL insurance policy question dataset. The evaluation runner recorded 38 evaluated responses.
+
+The measured baseline metrics were:
+
+| Metric | Baseline Score |
+|---|---:|
+| Answer Relevancy | 0.3567 |
+| Faithfulness | 0.8476 |
+| Context Precision | 0.2476 |
+| Context Recall | 0.4394 |
+| Answer Correctness | 0.2933 |
+| Average Latency | 21,265.12 ms |
+
+The results indicate relatively strong faithfulness, while answer relevancy, context precision and answer correctness leave room for improvement. The low context precision suggests that retrieval may return some less-relevant chunks.
+
+The average response latency was approximately 21.27 seconds, indicating that end-to-end response time is another area for optimization.
+
+The baseline results are stored in `evaluation/results_baseline.csv`.
+
+Further configuration experiments, including comparisons of retrieval settings, are not included in these baseline measurements. Their results should be added separately when available.
